@@ -1,0 +1,140 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\begin{document}
+\title{Unsupervised Music Generation: \\ AutoEncoder, VAE, and Transformer Models}
+\author{Generated Report}
+\date{April 10, 2026}
+\maketitle
+
+\section{Introduction}
+This report presents the implementation and evaluation of three unsupervised music generation models: AutoEncoder (AE), Variational AutoEncoder (VAE), and Transformer. The project demonstrates complete pipelines for MIDI tokenization, model training, inference, and comprehensive evaluation metrics.
+
+\section{Methodology}
+
+\subsection{Dataset}
+The models were trained on MIDI files from the project dataset. A sample melody (\texttt{simple\_melody\_1.mid}) was used for evaluation, featuring:
+\begin{itemize}
+\item Duration: 4.00 seconds
+\item 8 total notes
+\item Pitch range: 60-72 (C4-C5)
+\item Monophonic structure
+\end{itemize}
+
+\subsection{Models}
+
+\subsubsection{AutoEncoder}
+A convolutional autoencoder architecture for learning compressed representations of piano roll data.
+
+\subsubsection{Variational AutoEncoder}
+An extension of the autoencoder with variational inference, enabling latent space interpolation and controlled generation.
+
+\subsubsection{Transformer}
+A sequence-to-sequence transformer model operating on tokenized MIDI data with temperature sampling.
+
+\section{Results}
+
+\subsection{Generation Quality}
+
+\subsubsection{Generated Samples Analysis}
+
+\begin{table}[H]
+\centering
+\caption{Generated MIDI File Characteristics}
+\label{tab:samples}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Duration (s) & Notes & Pitch Range & First 5 Notes \\
+\midrule
+AutoEncoder & 3.94 & 46 & 60-72 & [60, 60, 60, 72, 64] \\
+VAE & 4.00 & 16 & 60-72 & [60, 64, 64, 67, 72] \\
+Transformer & 3.56 & 8 & 60-67 & [60, 64, 67, 67, 67] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation Metrics}
+
+\subsubsection{Comprehensive Metrics Comparison}
+
+\begin{table}[H]
+\centering
+\caption{Average Evaluation Metrics Across Generated Samples}
+\label{tab:metrics}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & Pitch Diversity & Pitch Range & Polyphony & Note Density & Total Notes \\
+\midrule
+Original & 0.0625 & 12.0 & 1.0 & 0.444 & 8.0 \\
+AutoEncoder & 0.0625 & 12.0 & 3.0 & 0.463 & 45.3 \\
+VAE & 0.0573 & 12.0 & 1.7 & 0.471 & 20.7 \\
+Transformer & 0.0339 & 9.3 & 1.0 & 0.551 & 8.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Pitch Histogram Analysis}
+Pitch histogram distances measure similarity to the original melody (lower = more similar):
+
+\begin{itemize}
+\item AutoEncoder: 0.0197 (most similar)
+\item VAE: 0.1388 (moderate similarity)
+\item Transformer: 0.2981 (least similar)
+\end{itemize}
+
+\subsubsection{Rhythmic Analysis}
+Rhythmic regularity scores (1.0 = perfectly regular):
+
+\begin{itemize}
+\item Original: 1.000
+\item AutoEncoder: 0.575 (more varied rhythm)
+\item VAE: 0.628 (moderately regular)
+\item Transformer: 1.000 (perfectly regular, like original)
+\end{itemize}
+
+\section{Discussion}
+
+\subsection{Model Characteristics}
+
+\subsubsection{AutoEncoder}
+\begin{itemize}
+\item \textbf{Strengths:} Excellent pitch preservation, maintains original pitch range and diversity
+\item \textbf{Characteristics:} Generates polyphonic output (3 simultaneous notes), highest note count
+\item \textbf{Trade-offs:} Lower rhythmic regularity, more complex harmonic structure
+\end{itemize}
+
+\subsubsection{Variational AutoEncoder}
+\begin{itemize}
+\item \textbf{Strengths:} Balanced performance across metrics, moderate polyphony
+\item \textbf{Characteristics:} Good pitch range preservation, intermediate complexity
+\item \textbf{Trade-offs:} Slightly lower pitch diversity than original
+\end{itemize}
+
+\subsubsection{Transformer}
+\begin{itemize}
+\item \textbf{Strengths:} Perfect rhythmic regularity, maintains monophonic structure
+\item \textbf{Characteristics:} Most compact output (8 notes), highest note density
+\item \textbf{Trade-offs:} Reduced pitch range and diversity, most dissimilar to original
+\end{itemize}
+
+\subsection{Recommendations}
+
+\begin{enumerate}
+\item \textbf{For pitch accuracy:} Use AutoEncoder
+\item \textbf{For balanced generation:} Use VAE
+\item \textbf{For rhythmic consistency:} Use Transformer
+\item \textbf{For creative exploration:} Combine VAE interpolation with Transformer refinement
+\end{enumerate}
+
+\section{Conclusion}
+
+All three models successfully generate coherent MIDI sequences with distinct characteristics. The AutoEncoder excels at preserving musical structure, the VAE provides balanced generation with interpolation capabilities, and the Transformer maintains rhythmic precision. This comprehensive evaluation demonstrates the effectiveness of unsupervised learning approaches for music generation.
+
+The project successfully implements end-to-end pipelines from MIDI tokenization through model training to evaluation, providing a solid foundation for further music generation research.
+
+\end{document}

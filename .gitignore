@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+env/
+venv/
+.ipynb_checkpoints/
+outputs/generated_midis/
+outputs/plots/
+outputs/survey_results/
+outputs/models/

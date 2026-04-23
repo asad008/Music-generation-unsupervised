@@ -1,0 +1,10 @@
+numpy
+pandas
+torch
+pretty_midi
+mido
+tqdm
+scikit-learn
+matplotlib
+seaborn
+jupyter
